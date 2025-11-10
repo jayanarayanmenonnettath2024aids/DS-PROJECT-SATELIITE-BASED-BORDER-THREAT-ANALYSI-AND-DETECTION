@@ -1,0 +1,10 @@
+# YOLO dataset configuration
+path: C:\Users\JAYAN\Downloads\ds\satellite-intrusion\data\datasets\minimal
+train: images/train
+val: images/val
+
+# Classes
+names:
+  0: vehicle
+  1: person
+  2: bicycle

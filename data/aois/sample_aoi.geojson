@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Border AOI",
+        "description": "Small segment for testing - Rajasthan border area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [71.0, 26.0],
+            [71.0, 26.2],
+            [71.2, 26.2],
+            [71.2, 26.0],
+            [71.0, 26.0]
+          ]
+        ]
+      }
+    }
+  ]
+}

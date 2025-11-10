@@ -1,0 +1,47 @@
+# Core dependencies (required)
+numpy
+pandas
+opencv-python
+matplotlib
+seaborn
+requests
+tqdm
+Pillow
+
+# Geospatial libraries
+rasterio
+geopandas
+shapely
+fiona
+pyproj
+
+# Image processing
+scikit-image
+scikit-learn
+
+# Machine Learning
+xgboost
+torch
+torchvision
+ultralytics
+
+# Dashboard
+streamlit
+streamlit-folium
+folium
+
+# API (optional)
+fastapi
+uvicorn[standard]
+
+# Satellite data (optional - only if using Copernicus API)
+sentinelsat
+sentinelhub  # For real-time Sentinel-2 data access
+
+# Environment variables
+python-dotenv
+
+# Jupyter notebooks
+jupyter
+notebook
+ipykernel
