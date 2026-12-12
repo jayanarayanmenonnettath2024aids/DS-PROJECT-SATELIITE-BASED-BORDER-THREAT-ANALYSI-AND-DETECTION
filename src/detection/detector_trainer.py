@@ -17,13 +17,13 @@ if sys.platform == 'win32':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 
-def train_detector(data_yaml="data/uav_coco.yaml", epochs=50, out_dir="models/yolov8"):
+def train_detector(data_yaml="data/uav_coco.yaml", epochs=10, out_dir="models/yolov8"):
     """
     Train YOLOv8 object detector on UAV dataset.
     
     Args:
         data_yaml: Path to YOLO dataset configuration file
-        epochs: Number of training epochs
+        epochs: Number of training epochs (reduced to 10 for faster demo)
         out_dir: Output directory for model weights
     
     Returns:
@@ -41,7 +41,7 @@ def train_detector(data_yaml="data/uav_coco.yaml", epochs=50, out_dir="models/yo
         workers=4,
         project=out_dir,
         name="exp",
-        patience=10,
+        patience=5,  # Stop earlier if no improvement
         save=True,
         plots=True
     )

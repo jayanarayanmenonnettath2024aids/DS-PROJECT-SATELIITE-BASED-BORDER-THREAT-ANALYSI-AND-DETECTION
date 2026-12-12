@@ -500,6 +500,11 @@ border_country = st.sidebar.selectbox(
     index=0
 )
 
+# Auto-load data on startup
+if 'auto_loaded' not in st.session_state:
+    st.session_state.auto_loaded = True
+    st.session_state.data_loaded = True
+
 # Display toggles
 st.sidebar.markdown("### 🎨 Display Options")
 show_hotspots = st.sidebar.checkbox("Show Hotspots", value=True)
@@ -678,6 +683,12 @@ def create_sample_hotspots():
             # Higher confidence for high-threat areas
             confidence = np.random.uniform(0.75, 0.95) if threat == "High" else np.random.uniform(0.65, 0.85)
             
+            # Generate varied recent dates (last 1-14 days, weighted toward recent)
+            # More recent detections have higher probability
+            date_weights = [3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]  # Favor last 4 days
+            days_ago = int(np.random.choice(range(14), p=np.array(date_weights)/sum(date_weights)))
+            detection_date = datetime.datetime.now() - datetime.timedelta(days=days_ago)
+            
             hotspots.append({
                 'geometry': poly,
                 'id': hotspot_id,
@@ -685,7 +696,7 @@ def create_sample_hotspots():
                 'change_type': np.random.choice(change_types),
                 'confidence': confidence,
                 'threat_level': threat,
-                'date_detected': f"2024-{np.random.randint(8, 11):02d}-{np.random.randint(1, 28):02d}",
+                'date_detected': detection_date.strftime("%Y-%m-%d"),
                 'sector': np.random.choice(INDIA_BORDERS[country]["states"])
             })
             hotspot_id += 1
@@ -881,11 +892,17 @@ def analyze_real_satellite_for_changes(image_data):
         st.warning(f"⚠️ Could not analyze image: {e}")
         return None
 
-if st.sidebar.button("�🗺️ Load & Visualize", type="primary"):
+if st.sidebar.button("🗺️ Load & Visualize", type="primary"):
     st.session_state.data_loaded = True
     st.session_state.alert_sent = {}
     st.session_state.report_generated = False
     st.session_state.surveillance_deployed = False
+    st.rerun()
+
+# Auto-load data on first visit to show map immediately
+if not st.session_state.data_loaded and 'first_load' not in st.session_state:
+    st.session_state.first_load = True
+    st.session_state.data_loaded = True
 
 if st.session_state.data_loaded:
     with st.spinner("Loading data and generating visualization..."):
